@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail | ATELIER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-gray: #7a7a7a;
+            --light-gray: #f5f5f5;
+            --border-color: #e0e0e0;
+            --white: #ffffff;
+            --accent-gold: #c9a961;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--primary-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left, .nav-right {
+            flex: 1;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            color: var(--primary-black);
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-black);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 3rem;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .product-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        /* Product Gallery */
+        .product-gallery {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-image-container {
+            background: var(--light-gray);
+            aspect-ratio: 3/4;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main-image-container:hover .main-image {
+            transform: scale(1.05);
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            aspect-ratio: 3/4;
+            background: var(--light-gray);
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-black);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Details */
+        .product-details {
+            padding-top: 2rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--secondary-gray);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: var(--primary-black);
+        }
+
+        .product-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--secondary-gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .product-features {
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feature-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .feature-label {
+            color: var(--secondary-gray);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .feature-value {
+            font-weight: 500;
+        }
+
+        /* Size Selector */
+        .size-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .size-option {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .size-option:hover {
+            border-color: var(--primary-black);
+        }
+
+        .size-option.active {
+            background: var(--primary-black);
+            color: var(--white);
+            border-color: var(--primary-black);
+        }
+
+        /* Quantity Selector */
+        .quantity-section {
+            margin-bottom: 2rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+            width: fit-content;
+            padding: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: opacity 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quantity-btn:hover {
+            opacity: 0.6;
+        }
+
+        .quantity-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-black);
+            color: var(--white);
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            background: var(--light-gray);
+            padding: 2.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .qr-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            color: var(--secondary-gray);
+        }
+
+        .qr-code-container {
+            background: var(--white);
+            padding: 2rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qr-instructions {
+            font-size: 0.85rem;
+            color: var(--secondary-gray);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-url {
+            font-size: 0.75rem;
+            color: var(--secondary-gray);
+            margin-top: 1rem;
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .product-gallery {
+                position: relative;
+                top: 0;
+            }
+
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+
+            main {
+                padding: 1.5rem;
+            }
+
+            .product-name {
+                font-size: 2.5rem;
+            }
+
+            .nav-left {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .thumbnail-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .size-options {
+                flex-wrap: wrap;
+            }
+
+            .product-name {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Notification Toast */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 3rem;
+            background: var(--primary-black);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 350px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification-success {
+            background: var(--primary-black);
+        }
+
+        .notification-info {
+            background: var(--accent-gold);
+            color: var(--primary-black);
+        }
+
+        .notification-error {
+            background: #d32f2f;
+        }
+
+        /* Product Navigation */
+        .product-navigation {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: var(--primary-black);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card-image {
+            aspect-ratio: 3/4;
+            background: var(--light-gray);
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .product-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-card-image img {
+            transform: scale(1.05);
+        }
+
+        .product-card-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-card-price {
+            font-size: 0.85rem;
+            color: var(--secondary-gray);
+        }
+
+        @media (max-width: 640px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links nav-left">
+                <li><a href="#shop" onclick="event.preventDefault(); navigateTo('Shop');">Shop</a></li>
+                <li><a href="#collection" onclick="event.preventDefault(); navigateTo('Collection');">Collection</a></li>
+                <li><a href="#lookbook" onclick="event.preventDefault(); navigateTo('Lookbook');">Lookbook</a></li>
+                <li><a href="#about" onclick="event.preventDefault(); navigateTo('About');">About</a></li>
+            </ul>
+            
+            <a href="#" class="logo">ATELIER</a>
+            
+            <div class="nav-icons nav-right">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="openSearch()">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="openUserAccount()">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="openCart()">
+                    <path d="M9 2H4a2 2 0 0 0-2 2v5"></path>
+                    <path d="M9 22H4a2 2 0 0 1-2-2v-5"></path>
+                    <path d="M15 2h5a2 2 0 0 1 2 2v5"></path>
+                    <path d="M15 22h5a2 2 0 0 0 2-2v-5"></path>
+                    <circle cx="9" cy="9" r="1"></circle>
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="product-container">
+            <!-- Product Gallery -->
+            <div class="product-gallery">
+                <div class="main-image-container">
+                    <img id="mainImage" class="main-image" src="" alt="Product Image">
+                </div>
+                <div class="thumbnail-gallery" id="thumbnailGallery">
+                    <!-- Thumbnails will be generated dynamically -->
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="product-details">
+                <div class="product-category" id="productCategory">PREMIUM COLLECTION</div>
+                <h1 class="product-name" id="productName">Loading...</h1>
+                <div class="product-price" id="productPrice">$0.00</div>
+                <p class="product-description" id="productDescription">Loading product details...</p>
+
+                <div class="product-features" id="productFeatures">
+                    <!-- Features will be loaded dynamically -->
+                </div>
+
+                <!-- Size Selection -->
+                <div class="size-section">
+                    <div class="section-label">Select Size</div>
+                    <div class="size-options" id="sizeOptions">
+                        <!-- Sizes will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quantity Selection -->
+                <div class="quantity-section">
+                    <div class="section-label">Quantity</div>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                        <span class="quantity-value" id="quantityValue">1</span>
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="viewProduct()">Add to Cart</button>
+                </div>
+
+                <!-- QR Code Section -->
+                <div class="qr-section">
+                    <div class="qr-title">Scan for Product Details</div>
+                    <div class="qr-code-container">
+                        <div id="qrcode"></div>
+                    </div>
+                    <p class="qr-instructions">
+                        Scan this QR code with your mobile device to instantly access this product's detailed information page.
+                    </p>
+                    <div class="product-url" id="productUrl"></div>
+                </div>
+
+                <!-- Product Navigation -->
+                <div class="product-navigation">
+                    <div class="section-label">Browse Other Products</div>
+                    <div class="product-grid" id="productGrid">
+                        <!-- Product cards will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        // Product Database
+        const products = {
+            'premium-cashmere-sweater': {
+                id: 'premium-cashmere-sweater',
+                name: 'Premium Cashmere Sweater',
+                category: 'Premium Collection',
+                price: 485.00,
+                description: 'Crafted from the finest Mongolian cashmere, this sweater offers unparalleled softness and warmth. Each piece is meticulously constructed using traditional Italian techniques, ensuring exceptional quality and longevity. The refined silhouette provides a contemporary aesthetic while maintaining timeless elegance.',
+                features: {
+                    'Material': '100% Mongolian Cashmere',
+                    'Weight': '12-Gauge Knit',
+                    'Origin': 'Made in Italy',
+                    'Care': 'Dry Clean Only'
+                },
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1620799140782-c0eabfcfb90b?w=800&h=1000&fit=crop'
+                ]
+            },
+            'minimalist-leather-jacket': {
+                id: 'minimalist-leather-jacket',
+                name: 'Minimalist Leather Jacket',
+                category: 'Outerwear Collection',
+                price: 1250.00,
+                description: 'A timeless leather jacket crafted from premium Italian lambskin. Features a minimalist design with clean lines and exceptional attention to detail. The supple leather develops a beautiful patina over time, making each jacket unique to its owner.',
+                features: {
+                    'Material': 'Italian Lambskin Leather',
+                    'Weight': '1.2mm Thickness',
+                    'Origin': 'Made in Italy',
+                    'Care': 'Professional Leather Care'
+                },
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1548883354-d6b18dcb8ff3?w=800&h=1000&fit=crop'
+                ]
+            },
+            'tailored-wool-trousers': {
+                id: 'tailored-wool-trousers',
+                name: 'Tailored Wool Trousers',
+                category: 'Essentials Collection',
+                price: 385.00,
+                description: 'Precision-tailored trousers crafted from premium merino wool. Features a modern silhouette with carefully considered proportions. The fabric blend ensures all-season comfort while maintaining structure and elegance throughout wear.',
+                features: {
+                    'Material': 'Super 120s Merino Wool',
+                    'Weight': 'Mid-weight',
+                    'Origin': 'Made in Portugal',
+                    'Care': 'Dry Clean Recommended'
+                },
+                sizes: ['28', '30', '32', '34', '36', '38'],
+                images: [
+                    'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1473691955023-da1c49c95c78?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=800&h=1000&fit=crop'
+                ]
+            },
+            'silk-button-down-shirt': {
+                id: 'silk-button-down-shirt',
+                name: 'Silk Button-Down Shirt',
+                category: 'Signature Collection',
+                price: 425.00,
+                description: 'An exquisite shirt crafted from pure mulberry silk with a lustrous finish. The relaxed yet refined cut offers sophisticated versatility, while the fabric\'s natural temperature-regulating properties ensure year-round comfort. Each button is hand-sewn mother-of-pearl.',
+                features: {
+                    'Material': '100% Mulberry Silk',
+                    'Weight': '19 Momme',
+                    'Origin': 'Made in France',
+                    'Care': 'Hand Wash or Dry Clean'
+                },
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1598032895397-b9c259f4e3e5?w=800&h=1000&fit=crop'
+                ]
+            },
+            'merino-wool-coat': {
+                id: 'merino-wool-coat',
+                name: 'Merino Wool Overcoat',
+                category: 'Outerwear Collection',
+                price: 1450.00,
+                description: 'A statement overcoat constructed from double-faced merino wool. The architectural silhouette features clean lines and minimal hardware, allowing the exceptional fabric quality to take center stage. Fully canvassed construction ensures the coat drapes beautifully and ages gracefully.',
+                features: {
+                    'Material': 'Double-Faced Merino Wool',
+                    'Weight': 'Heavy-weight',
+                    'Origin': 'Made in England',
+                    'Care': 'Dry Clean Only'
+                },
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=1000&fit=crop'
+                ]
+            },
+            'cotton-canvas-sneakers': {
+                id: 'cotton-canvas-sneakers',
+                name: 'Cotton Canvas Sneakers',
+                category: 'Footwear Collection',
+                price: 285.00,
+                description: 'Minimalist sneakers handcrafted from organic cotton canvas with vegetable-tanned leather accents. The vulcanized rubber sole is built for comfort and durability. Each pair is carefully constructed using traditional techniques, resulting in a timeless silhouette that improves with wear.',
+                features: {
+                    'Material': 'Organic Cotton Canvas',
+                    'Sole': 'Vulcanized Natural Rubber',
+                    'Origin': 'Made in Spain',
+                    'Care': 'Spot Clean with Damp Cloth'
+                },
+                sizes: ['39', '40', '41', '42', '43', '44', '45'],
+                images: [
+                    'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800&h=1000&fit=crop'
+                ]
+            },
+            'linen-summer-blazer': {
+                id: 'linen-summer-blazer',
+                name: 'Linen Summer Blazer',
+                category: 'Seasonal Collection',
+                price: 595.00,
+                description: 'An unstructured blazer woven from premium Belgian linen. The relaxed construction and breathable fabric make it perfect for warmer seasons, while the refined details maintain sophistication. Natural wrinkles add character and authenticity to the piece.',
+                features: {
+                    'Material': '100% Belgian Linen',
+                    'Weight': 'Light-weight',
+                    'Origin': 'Made in Italy',
+                    'Care': 'Dry Clean Recommended'
+                },
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                images: [
+                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop'
+                ]
+            },
+            'leather-tote-bag': {
+                id: 'leather-tote-bag',
+                name: 'Leather Tote Bag',
+                category: 'Accessories Collection',
+                price: 685.00,
+                description: 'A versatile tote bag handcrafted from full-grain vegetable-tanned leather. The minimalist design features reinforced stitching and brass hardware. With a spacious interior and thoughtful compartments, this tote combines functionality with timeless style. Develops a rich patina over time.',
+                features: {
+                    'Material': 'Full-Grain Vegetable-Tanned Leather',
+                    'Hardware': 'Solid Brass',
+                    'Origin': 'Made in Japan',
+                    'Care': 'Leather Conditioner as Needed'
+                },
+                sizes: ['One Size'],
+                images: [
+                    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=800&h=1000&fit=crop',
+                    'https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=800&h=1000&fit=crop'
+                ]
+            }
+        };
+
+        // Get product ID from URL parameter
+        function getProductId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('product') || 'premium-cashmere-sweater';
+        }
+
+        // Load product data
+        function loadProduct() {
+            const productId = getProductId();
+            const product = products[productId];
+
+            if (!product) {
+                console.error('Product not found');
+                return;
+            }
+
+            // Update product information
+            document.getElementById('productCategory').textContent = product.category.toUpperCase();
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productPrice').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('productDescription').textContent = product.description;
+
+            // Load main image
+            document.getElementById('mainImage').src = product.images[0];
+            document.getElementById('mainImage').alt = product.name;
+
+            // Load thumbnails
+            const thumbnailGallery = document.getElementById('thumbnailGallery');
+            thumbnailGallery.innerHTML = '';
+            product.images.forEach((img, index) => {
+                const thumbnail = document.createElement('div');
+                thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                thumbnail.innerHTML = `<img src="${img}" alt="${product.name} ${index + 1}">`;
+                thumbnail.onclick = () => changeImage(img, thumbnail);
+                thumbnailGallery.appendChild(thumbnail);
+            });
+
+            // Load features
+            const featuresContainer = document.getElementById('productFeatures');
+            featuresContainer.innerHTML = '';
+            Object.entries(product.features).forEach(([label, value]) => {
+                const featureItem = document.createElement('div');
+                featureItem.className = 'feature-item';
+                featureItem.innerHTML = `
+                    <span class="feature-label">${label}</span>
+                    <span class="feature-value">${value}</span>
+                `;
+                featuresContainer.appendChild(featureItem);
+            });
+
+            // Load sizes
+            const sizeOptions = document.getElementById('sizeOptions');
+            sizeOptions.innerHTML = '';
+            product.sizes.forEach((size, index) => {
+                const sizeOption = document.createElement('div');
+                sizeOption.className = `size-option ${index === 2 ? 'active' : ''}`;
+                sizeOption.textContent = size;
+                sizeOption.onclick = () => selectSize(sizeOption);
+                sizeOptions.appendChild(sizeOption);
+            });
+
+            // Generate QR Code
+            generateQRCode(productId);
+
+            // Generate product navigation grid
+            generateProductGrid();
+        }
+
+        // Change main image
+        function changeImage(imgSrc, thumbnail) {
+            document.getElementById('mainImage').src = imgSrc;
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        // Size selection
+        function selectSize(element) {
+            document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Quantity controls
+        let quantity = 1;
+
+        function increaseQuantity() {
+            quantity++;
+            document.getElementById('quantityValue').textContent = quantity;
+        }
+
+        function decreaseQuantity() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantityValue').textContent = quantity;
+            }
+        }
+
+        // View product action
+        function viewProduct() {
+            const productId = getProductId();
+            const selectedSize = document.querySelector('.size-option.active')?.textContent || 'Not selected';
+            
+            showNotification(`Added to cart: ${products[productId].name}<br>Size: ${selectedSize}<br>Quantity: ${quantity}`, 'success');
+        }
+
+        // Search function
+        function openSearch() {
+            showNotification('Search feature - Coming soon!', 'info');
+        }
+
+        // User account function
+        function openUserAccount() {
+            showNotification('User account - Sign in or create an account', 'info');
+        }
+
+        // Cart function
+        function openCart() {
+            showNotification('Shopping cart is empty', 'info');
+        }
+
+        // Navigation links
+        function navigateTo(section) {
+            showNotification(`Navigating to ${section}...`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) {
+                existing.remove();
+            }
+
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+
+            // Trigger animation
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Generate QR Code
+        function generateQRCode(productId) {
+            const productUrl = `${window.location.origin}${window.location.pathname}?product=${productId}`;
+            
+            // Display URL
+            document.getElementById('productUrl').textContent = productUrl;
+
+            // Clear existing QR code
+            const qrcodeContainer = document.getElementById('qrcode');
+            qrcodeContainer.innerHTML = '';
+
+            // Generate new QR code
+            new QRCode(qrcodeContainer, {
+                text: productUrl,
+                width: 200,
+                height: 200,
+                colorDark: '#0a0a0a',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', loadProduct);
+
+        // Generate product navigation grid
+        function generateProductGrid() {
+            const currentProductId = getProductId();
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = '';
+
+            // Get all products except current one
+            const otherProducts = Object.values(products).filter(p => p.id !== currentProductId);
+
+            // Show up to 6 products
+            otherProducts.slice(0, 6).forEach(product => {
+                const card = document.createElement('a');
+                card.className = 'product-card';
+                card.href = `?product=${product.id}`;
+                card.onclick = (e) => {
+                    e.preventDefault();
+                    window.location.href = `?product=${product.id}`;
+                };
+                
+                card.innerHTML = `
+                    <div class="product-card-image">
+                        <img src="${product.images[0]}" alt="${product.name}">
+                    </div>
+                    <div class="product-card-name">${product.name}</div>
+                    <div class="product-card-price">$${product.price.toFixed(2)}</div>
+                `;
+                
+                productGrid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
